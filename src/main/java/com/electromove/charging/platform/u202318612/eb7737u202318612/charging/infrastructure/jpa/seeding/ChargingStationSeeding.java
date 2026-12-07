@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
 /**
- * Persistence seeding class for charging stations
+ * Persistence seeding class for charging stations.
  */
 @Component
 public class ChargingStationSeeding implements ApplicationRunner {
@@ -24,21 +24,18 @@ public class ChargingStationSeeding implements ApplicationRunner {
 
 	@Override
 	public void run(@NonNull ApplicationArguments args) {
-		seed(1L, "EM-200001", "LIM01", new BigDecimal("80"), "KWH");
-		seed(2L, "EM-200002", "LIM02", new BigDecimal("120000"), "WH");
-		seed(3L, "EM-200003", "LIM03", BigDecimal.ZERO, "KWH");
-		seed(4L, "EM-200004", "LIM04", new BigDecimal("65.5"), "KWH");
+		seed("EM-200001", "LIM01", new BigDecimal("80"), "KWH");
+		seed("EM-200002", "LIM02", new BigDecimal("120000"), "WH");
+		seed("EM-200003", "LIM03", BigDecimal.ZERO, "KWH");
+		seed("EM-200004", "LIM04", new BigDecimal("65.5"), "KWH");
 	}
 
-	private void seed(Long id, String stationCode, String locationCode, BigDecimal amount, String unit) {
-		if (chargingStationRepository.existsByStationCode(stationCode)) {
+	private void seed(String stationCode, String locationCode, BigDecimal amount, String unit) {
+		if (chargingStationRepository.findByStationCode(stationCode).isPresent()) {
 			return;
 		}
 
 		var station = new ChargingStationEntity();
-		if (!chargingStationRepository.existsById(id)) {
-			station.setId(id);
-		}
 		station.setStationCode(stationCode);
 		station.setLocationCode(locationCode);
 		station.setAvailableEnergy(new Energy(amount, unit));

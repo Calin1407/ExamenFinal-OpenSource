@@ -7,6 +7,4 @@ import java.util.Optional;
 
 public interface ChargingStationRepository extends JpaRepository<ChargingStationEntity, Long> {
 	Optional<ChargingStationEntity> findByStationCode(String stationCode);
-
-	boolean existsByStationCode(String stationCode);
 }
