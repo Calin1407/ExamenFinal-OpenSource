@@ -4,10 +4,13 @@ import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.do
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.domain.model.valueobjects.SessionStatus;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import lombok.Getter;
+import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 @Getter
+@Setter
 public class ChargingStation extends AbstractDomainAggregateRoot<ChargingStation> {
 	private Long id;
 	private String stationCode;
@@ -42,7 +45,7 @@ public class ChargingStation extends AbstractDomainAggregateRoot<ChargingStation
 		return new ChargingStation(null, stationCode, locationCode, availableEnergy, null);
 	}
 	
-	public ChargingStation reconstitute(Long id, String stationCode, String locationCode, Energy availableEnergy, Long activeSessionId) {
+	public static ChargingStation reconstitute(Long id, String stationCode, String locationCode, Energy availableEnergy, Long activeSessionId) {
 		if (id == null || id <= 0) {
 			throw new IllegalArgumentException("Id must be positive");
 		}
@@ -66,7 +69,7 @@ public class ChargingStation extends AbstractDomainAggregateRoot<ChargingStation
 	}
 	
 	public String stationStatus() {
-		if (this.availableEnergy.amount() >= 0.0 && activeSessionId == null){
+		if (availableEnergy.amount().compareTo(BigDecimal.ZERO) > 0 && activeSessionId == null){
 			return "AVAILABLE";
 		}
 		else {

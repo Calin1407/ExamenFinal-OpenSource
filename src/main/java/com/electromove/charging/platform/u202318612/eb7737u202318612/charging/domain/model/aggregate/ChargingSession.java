@@ -4,11 +4,13 @@ import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.do
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.domain.model.valueobjects.SessionStatus;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Getter
+@Setter
 public class ChargingSession extends AbstractDomainAggregateRoot<ChargingSession> {
 	private Long id;
 	private Long stationId;
@@ -42,7 +44,7 @@ public class ChargingSession extends AbstractDomainAggregateRoot<ChargingSession
 		return new ChargingSession(null, stationId, vehiclePlate, requestedEnergy, SessionStatus.PENDING, LocalDateTime.now());
 	}
 	
-	public ChargingSession reconstitute(Long id, Long stationId, String vehiclePlate, Energy requestedEnergy, SessionStatus sessionStatus, LocalDateTime requestedAt) {
+	public static ChargingSession reconstitute(Long id, Long stationId, String vehiclePlate, Energy requestedEnergy, SessionStatus sessionStatus, LocalDateTime requestedAt) {
 		if (id == null || id <= 0) {
 			throw new IllegalArgumentException("Id must be positive");
 		}
