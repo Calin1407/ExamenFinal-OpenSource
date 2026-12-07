@@ -5,10 +5,12 @@ import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.do
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.infrastructure.jpa.entities.ChargingSessionEntity;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.infrastructure.jpa.mappers.ChargingSessionMapper;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.infrastructure.jpa.repositories.ChargingSessionRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ChargingSessionAdapter implements IChargingSessionRepository {
 	private final ChargingSessionRepository chargingSessionRepository;
 

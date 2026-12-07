@@ -4,10 +4,12 @@ import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.do
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.domain.repositories.IChargingStationRepository;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.infrastructure.jpa.mappers.ChargingStationMapper;
 import com.electromove.charging.platform.u202318612.eb7737u202318612.charging.infrastructure.jpa.repositories.ChargingStationRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ChargingStationAdapter implements IChargingStationRepository {
 	private final ChargingStationRepository chargingStationRepository;
 	

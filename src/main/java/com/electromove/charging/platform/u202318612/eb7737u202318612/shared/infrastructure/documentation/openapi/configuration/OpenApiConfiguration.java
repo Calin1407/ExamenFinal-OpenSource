@@ -45,15 +45,15 @@ public class OpenApiConfiguration {
                         .description(this.applicationDescription)
                         .version(this.applicationVersion)
                         .contact(new Contact()
-                                .name("ACME Learning Center Support")
+                                .name("eb7737u202318612 Center Support")
                                 .email("support@acme-learning.com")
                                 .url("https://acme-learning.com/support"))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0.html")))
                 .externalDocs(new ExternalDocumentation()
-                        .description("ACME Learning Platform wiki Documentation")
-                        .url("https://acme-learning-platform.wiki.github.io/docs"));
+                        .description("eb7737u202318612 Platform wiki Documentation")
+                        .url("https://eb7737u202318612.wiki.github.io/docs"));
 
         // Add server configurations
         openApi.servers(List.of(
